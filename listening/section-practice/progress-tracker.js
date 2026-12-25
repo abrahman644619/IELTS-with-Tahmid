@@ -165,3 +165,10 @@
     watchScore(number);
   });
 })();
+
+/* Loads the shared student tracker, which saves results to the teacher's Google Sheet. */
+(function () {
+  const tracker = document.createElement("script");
+  tracker.src = new URL("../../student-tracker.js", document.currentScript.src).href;
+  document.head.appendChild(tracker);
+})();

@@ -542,16 +542,16 @@
       return String(value || "")
         .toLowerCase()
         .normalize("NFD")
-        .replace(/[\\u0300-\\u036f]/g, "")
+        .replace(/[\u0300-\u036f]/g, "")
         .replace(/[’']/g, "")
         .replace(/£/g, "")
         .replace(/,/g, "")
-        .replace(/\\s+/g, " ")
+        .replace(/\s+/g, " ")
         .trim();
     }
 
     function compact(value) {
-      return normalise(value).replace(/[\\s\\-\\/().:]/g, "");
+      return normalise(value).replace(/[\s\-\/().:]/g, "");
     }
 
     function isAccepted(userAnswer, acceptedAnswers) {
