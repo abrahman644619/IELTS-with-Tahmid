@@ -5,162 +5,259 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IELTS Worldly Collection – IELTS with Tahmid</title>
   <meta name="description" content="Explore 13 IELTS PDFs on grammar, vocabulary, academic writing and IELTS preparation.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#FFDEDE">
   <link rel="icon" href="../../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* Dedicated IELTS Worldly palette; independent of the homepage theme. */
     :root {
-      color-scheme: dark;
-      --bg: #000000; --bg2: #000000;
-      --crimson: #CF0F47; --hot-pink: #FF0B55; --soft-pink: #FFDEDE;
-      --surface: rgba(207,15,71,.075); --surface2: rgba(207,15,71,.18);
-      --border: rgba(207,15,71,.53);
-      --text: var(--soft-pink); --muted: rgba(255,222,222,.76);
-      --accent: var(--hot-pink); --link: var(--hot-pink);
-      --glow: rgba(207,15,71,.15);
+      color-scheme: light;
+      --ink: #000000;
+      --crimson: #CF0F47;
+      --hot-pink: #FF0B55;
+      --blush: #FFDEDE;
+      --bg: #fff8f8;
+      --card: #ffffff;
+      --text: #251820;
+      --muted: #6b5860;
+      --border: #f3d6dc;
+      --shadow: 0 8px 26px rgba(78, 8, 32, .055);
     }
     * { box-sizing: border-box; }
     body {
-      min-height: 100vh; margin: 0; color: var(--text);
-      font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-      line-height: 1.55;
-      background: radial-gradient(ellipse at top left, var(--glow), transparent 45%),
-                  linear-gradient(160deg,var(--bg),var(--bg2),var(--bg));
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, Arial, sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(255,222,222,.82), transparent 38rem),
+        linear-gradient(180deg, #fffafa 0%, var(--bg) 100%);
     }
-    .container { width: min(1040px,calc(100% - 40px)); margin: 0 auto; }
+    h1, h2 {
+      font-family: Manrope, Inter, sans-serif;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .container { width: min(1100px, calc(100% - 48px)); margin: 0 auto; }
     header { padding: 28px 0 22px; }
-    .back { display: inline-flex; align-items: center; gap: 8px; color: var(--link);
-      text-decoration: none; font-size: .9rem; font-weight: 700; }
-    .back:hover { text-decoration: underline; }
-    .hero {
-      padding: clamp(24px, 5vw, 44px);
-      border: 1px solid var(--border); border-radius: 24px;
-      background: linear-gradient(115deg,rgba(207,15,71,.23),transparent 72%),var(--surface);
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 9px 16px 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,.88);
+      color: var(--crimson);
+      text-decoration: none;
+      font-size: .875rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      transition: border-color .18s ease, background .18s ease;
     }
-    .collection-count { color: var(--accent); font-size: .85rem; font-weight: 750; }
-    h1 { font-size: clamp(1.75rem, 4.5vw, 3rem); line-height: 1.12; margin: 9px 0 12px; letter-spacing: -.035em; }
-    .hero p { margin: 0; color: var(--muted); max-width: 65ch; }
-    section { margin-top: 30px; }
-    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-    .section-heading h2 { font-size: 1.13rem; margin: 0; color: var(--soft-pink); }
-    .section-heading > span { color: var(--muted); font-size: .79rem; white-space: nowrap; }
-    .pdf-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .back:hover { background: var(--card); border-color: var(--hot-pink); }
+    .back-icon { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--blush); }
+    .back-icon svg { width: 16px; height: 16px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(26px, 5vw, 48px);
+      border: 1px solid #efc5ce;
+      border-radius: 26px;
+      background: linear-gradient(125deg, #ffffff 5%, #fff0f0 65%, var(--blush) 100%);
+      box-shadow: 0 14px 36px rgba(88, 11, 40, .075);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--crimson), var(--hot-pink), var(--blush));
+    }
+    .collection-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border: 1px solid #edbfc9;
+      border-radius: 999px;
+      background: rgba(255,255,255,.76);
+      color: var(--crimson);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .collection-count svg { width: 16px; height: 16px; }
+    h1 {
+      font-size: clamp(1.95rem,4.3vw,3.25rem);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+      margin: 17px 0 12px;
+    }
+    .hero p { margin: 0; max-width: 62ch; color: var(--muted); font-size: .97rem; line-height: 1.7; }
+    section { margin-top: 34px; }
+    .section-heading {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; padding-bottom: 12px; margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-heading h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: clamp(1.13rem,2vw,1.35rem); line-height: 1.3; letter-spacing: -.02em; }
+    .section-icon { display: grid; place-items:center; flex: 0 0 31px; height: 31px; border-radius: 10px; background: var(--blush); color: var(--crimson); }
+    .section-icon svg { width: 17px; height: 17px; }
+    .section-heading > span { color: var(--muted); font-size: .78rem; font-weight: 600; white-space: nowrap; }
+    .pdf-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
     .pdf-grid li { min-width: 0; }
     .pdf-card {
-      height: 100%; min-height: 92px; display: flex; align-items: center; gap: 12px;
-      padding: 16px; border: 1px solid var(--border); border-radius: 16px;
-      color: var(--text); text-decoration: none; background: var(--surface);
-      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+      display: flex; align-items: center; gap: 14px;
+      height: 100%; min-height: 96px; padding: 17px;
+      border: 1px solid var(--border); border-radius: 18px;
+      background: var(--card); color: var(--text);
+      text-decoration: none; box-shadow: var(--shadow);
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
-    .pdf-card:hover { transform: translateY(-2px); background: var(--surface2); border-color: var(--link); }
-    .pdf-icon { flex: 0 0 42px; height: 46px; display:grid; place-items:center; color:var(--accent); font-size:.69rem; font-weight:800; letter-spacing:.06em; border:1px solid var(--crimson); border-radius:11px; background: rgba(207,15,71,.16); }
-    .pdf-name { flex:1; min-width:0; overflow-wrap:anywhere; font-size:.94rem; font-weight:650; line-height:1.42; }
-    .open { color:var(--link); font-weight:700; font-size:.75rem; white-space:nowrap; flex-shrink:0; }
-    a:focus-visible { outline:2px solid var(--soft-pink); outline-offset:4px; }
-    footer { margin-top: 38px; padding: 22px 0 32px; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
-    @media(max-width:760px) { .pdf-grid { grid-template-columns:1fr; } }
-    @media(max-width:400px) {
-      .container { width:calc(100% - 28px); }
-      .pdf-card { padding: 13px; gap: 10px; }
-      .pdf-icon { flex-basis:38px; }
-      .open { font-size:.7rem; }
+    .pdf-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--crimson);
+      box-shadow: 0 12px 30px rgba(113,10,43,.10);
     }
-    @media(prefers-reduced-motion:reduce) { .pdf-card { transition:none; } .pdf-card:hover { transform:none; } }
+    .pdf-icon {
+      flex: 0 0 48px; height: 48px; display: grid; place-items: center;
+      color: var(--crimson);
+      border: 1px solid #f3ccd5; border-radius: 14px;
+      background: linear-gradient(145deg,#fff2f3,var(--blush));
+    }
+    .pdf-icon svg { width: 24px; height: 24px; }
+    .pdf-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: .93rem; font-weight: 600; line-height: 1.5; }
+    .open {
+      display: inline-flex; align-items: center; gap: 8px;
+      flex-shrink: 0; color: var(--crimson); font-size: .75rem; font-weight: 700; white-space: nowrap;
+    }
+    .open-icon {
+      display: grid; place-items: center; width: 34px; height: 34px;
+      border: 1px solid var(--border); border-radius: 50%; background: #fff4f5; color: var(--crimson);
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .open-icon svg { width: 16px; height: 16px; }
+    .pdf-card:hover .open-icon { background: var(--crimson); color: white; border-color: var(--crimson); }
+    svg { display: block; }
+    a:focus-visible { outline: 3px solid var(--hot-pink); outline-offset: 4px; }
+    footer { margin-top: 38px; padding: 24px 0 34px; color: var(--muted); border-top: 1px solid var(--border); font-size: .85rem; }
+    @media(max-width: 820px) { .pdf-grid { grid-template-columns: 1fr; } }
+    @media(max-width: 480px) {
+      .container { width: calc(100% - 28px); }
+      header { padding: 20px 0 17px; }
+      .hero { border-radius: 21px; }
+      section { margin-top: 27px; }
+      .pdf-card { padding: 14px; gap: 11px; min-height: 84px; border-radius: 15px; }
+      .pdf-icon { flex-basis: 42px; height: 42px; border-radius: 12px; }
+      .pdf-icon svg { width: 21px; height: 21px; }
+      .pdf-name { font-size: .88rem; }
+      .open-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .open-icon { width: 33px; height: 33px; }
+    }
+    @media(prefers-reduced-motion: reduce) {
+      .back,.pdf-card,.open-icon { transition: none; }
+      .pdf-card:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
-  <header class="container"><a class="back" href="../../index.html"><span aria-hidden="true">←</span> Back to Home</a></header>
+  <header class="container"><a class="back" href="../../index.html"><span class="back-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M5 12h14"/></svg></span> Back to Home</a></header>
   <main class="container">
     <div class="hero">
-      <div class="collection-count">13 PDF resources</div>
+      <div class="collection-count"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V6c-3-1-6-1-9 1Zm0 0v13"/></svg><span>13 PDF resources</span></div>
       <h1>IELTS Worldly Collection</h1>
       <p>Explore grammar, vocabulary, writing materials, and preparation guides. Select any resource to open its PDF in a new tab.</p>
     </div>
     <section aria-labelledby="grammar">
-      <div class="section-heading"><h2 id="grammar">Grammar</h2><span>3 PDFs</span></div>
+      <div class="section-heading"><h2 id="grammar"><span class="section-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 15 5-12 5 12M5 10h6"/><path d="m13 18 3 3 5-6"/></svg></span>Grammar</h2><span>3 PDFs</span></div>
       <ul class="pdf-grid">
         <li><a class="pdf-card" href="Advanced_IELTS_Complex_Sentence_Structures.pdf" target="_blank" rel="noopener noreferrer">
-          <span class="pdf-icon" aria-hidden="true">PDF</span>
+          <span class="pdf-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
           <span class="pdf-name">Advanced IELTS Complex Sentence Structures</span>
-          <span class="open">Open PDF <span aria-hidden="true">↗</span></span>
+          <span class="open"><span class="open-label">Open PDF</span><span class="open-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8 8"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></span>
         </a></li>
         <li><a class="pdf-card" href="Advanced_Passive_Structures_for_IELTS.pdf" target="_blank" rel="noopener noreferrer">
-          <span class="pdf-icon" aria-hidden="true">PDF</span>
+          <span class="pdf-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
           <span class="pdf-name">Advanced Passive Structures for IELTS</span>
-          <span class="open">Open PDF <span aria-hidden="true">↗</span></span>
+          <span class="open"><span class="open-label">Open PDF</span><span class="open-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8 8"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></span>
         </a></li>
         <li><a class="pdf-card" href="IELTS_Worldly_Complete_IELTS_Grammar_Book.pdf" target="_blank" rel="noopener noreferrer">
-          <span class="pdf-icon" aria-hidden="true">PDF</span>
+          <span class="pdf-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
           <span class="pdf-name">IELTS Worldly Complete IELTS Grammar Book</span>
-          <span class="open">Open PDF <span aria-hidden="true">↗</span></span>
+          <span class="open"><span class="open-label">Open PDF</span><span class="open-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8 8"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></span>
         </a></li>
       </ul>
     </section>
 
     <section aria-labelledby="vocabulary">
-      <div class="section-heading"><h2 id="vocabulary">Vocabulary</h2><span>6 PDFs</span></div>
+      <div class="section-heading"><h2 id="vocabulary"><span class="section-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Vocabulary</h2><span>6 PDFs</span></div>
       <ul class="pdf-grid">
         <li><a class="pdf-card" href="Formal_Vocabulary_for_IELTS_Writing_Task_2_IELTS_Worldly.pdf" target="_blank" rel="noopener noreferrer">
-          <span class="pdf-icon" aria-hidden="true">PDF</span>
+          <span class="pdf-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
           <span class="pdf-name">Formal Vocabulary for IELTS Writing Task 2</span>
-          <span class="open">Open PDF <span aria-hidden="true">↗</span></span>
+          <span class="open"><span class="open-label">Open PDF</span><span class="open-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8 8"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></span>
         </a></li>
         <li><a class="pdf-card" href="IELTS_Vocabulary_1000_Words_List_PDF_IELTS_Worldly.pdf" target="_blank" rel="noopener noreferrer">
-          <span class="pdf-icon" aria-hidden="true">PDF</span>
+          <span class="pdf-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
           <span class="pdf-name">IELTS Vocabulary — 1000 Words List</span>
-          <span class="open">Open PDF <span aria-hidden="true">↗</span></span>
+          <span class="open"><span class="open-label">Open PDF</span><span class="open-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8 8"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></span>
         </a></li>
         <li><a class="pdf-card" href="IELTS_Phrasal_Verbs_IELTS_Worldly.pdf" target="_blank" rel="noopener noreferrer">
-          <span class="pdf-icon" aria-hidden="true">PDF</span>
+          <span class="pdf-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
           <span class="pdf-name">IELTS Phrasal Verbs</span>
-          <span class="open">Open PDF <span aria-hidden="true">↗</span></span>
+          <span class="open"><span class="open-label">Open PDF</span><span class="open-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8 8"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></span>
         </a></li>
         <li><a class="pdf-card" href="IELTS_Synonyms_and_Antonyms_IELTS_Worldly.pdf" target="_blank" rel="noopener noreferrer">
-          <span class="pdf-icon" aria-hidden="true">PDF</span>
+          <span class="pdf-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
           <span class="pdf-name">IELTS Synonyms and Antonyms</span>
-          <span class="open">Open PDF <span aria-hidden="true">↗</span></span>
+          <span class="open"><span class="open-label">Open PDF</span><span class="open-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8 8"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></span>
         </a></li>
         <li><a class="pdf-card" href="IELTS_Advanced_Vocabulary_400_Words_Free_PDF.pdf" target="_blank" rel="noopener noreferrer">
-          <span class="pdf-icon" aria-hidden="true">PDF</span>
+          <span class="pdf-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
           <span class="pdf-name">IELTS Advanced Vocabulary — 400 Words</span>
-          <span class="open">Open PDF <span aria-hidden="true">↗</span></span>
+          <span class="open"><span class="open-label">Open PDF</span><span class="open-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8 8"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></span>
         </a></li>
         <li><a class="pdf-card" href="IELTS_Writing_Task_2_Vocabulary_Free_PDF_V2.pdf" target="_blank" rel="noopener noreferrer">
-          <span class="pdf-icon" aria-hidden="true">PDF</span>
+          <span class="pdf-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
           <span class="pdf-name">IELTS Writing Task 2 Vocabulary</span>
-          <span class="open">Open PDF <span aria-hidden="true">↗</span></span>
+          <span class="open"><span class="open-label">Open PDF</span><span class="open-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8 8"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></span>
         </a></li>
       </ul>
     </section>
 
     <section aria-labelledby="writing">
-      <div class="section-heading"><h2 id="writing">Writing</h2><span>2 PDFs</span></div>
+      <div class="section-heading"><h2 id="writing"><span class="section-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20H4V4h11v6"/><path d="m12 16 7-7 3 3-7 7-4 1 1-4Z"/></svg></span>Writing</h2><span>2 PDFs</span></div>
       <ul class="pdf-grid">
         <li><a class="pdf-card" href="IELTS_Writing_Test_Format_IELTS_Worldly.pdf" target="_blank" rel="noopener noreferrer">
-          <span class="pdf-icon" aria-hidden="true">PDF</span>
+          <span class="pdf-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
           <span class="pdf-name">IELTS Writing Test Format</span>
-          <span class="open">Open PDF <span aria-hidden="true">↗</span></span>
+          <span class="open"><span class="open-label">Open PDF</span><span class="open-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8 8"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></span>
         </a></li>
         <li><a class="pdf-card" href="IELTS_Academic_Task_1_Questions_Answers_Free_PDF.pdf" target="_blank" rel="noopener noreferrer">
-          <span class="pdf-icon" aria-hidden="true">PDF</span>
+          <span class="pdf-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
           <span class="pdf-name">IELTS Academic Task 1 — Questions &amp; Answers</span>
-          <span class="open">Open PDF <span aria-hidden="true">↗</span></span>
+          <span class="open"><span class="open-label">Open PDF</span><span class="open-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8 8"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></span>
         </a></li>
       </ul>
     </section>
 
     <section aria-labelledby="ielts-preparation-guides">
-      <div class="section-heading"><h2 id="ielts-preparation-guides">IELTS Preparation Guides</h2><span>2 PDFs</span></div>
+      <div class="section-heading"><h2 id="ielts-preparation-guides"><span class="section-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/></svg></span>IELTS Preparation Guides</h2><span>2 PDFs</span></div>
       <ul class="pdf-grid">
         <li><a class="pdf-card" href="Advanced_English_for_IELTS_Premium_Book.pdf" target="_blank" rel="noopener noreferrer">
-          <span class="pdf-icon" aria-hidden="true">PDF</span>
+          <span class="pdf-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
           <span class="pdf-name">Advanced English for IELTS — Premium Book</span>
-          <span class="open">Open PDF <span aria-hidden="true">↗</span></span>
+          <span class="open"><span class="open-label">Open PDF</span><span class="open-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8 8"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></span>
         </a></li>
         <li><a class="pdf-card" href="IELTS_Worldly_Tips_for_IELTS_Complete_Guide_Book.pdf" target="_blank" rel="noopener noreferrer">
-          <span class="pdf-icon" aria-hidden="true">PDF</span>
+          <span class="pdf-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
           <span class="pdf-name">IELTS Worldly Tips for IELTS — Complete Guide Book</span>
-          <span class="open">Open PDF <span aria-hidden="true">↗</span></span>
+          <span class="open"><span class="open-label">Open PDF</span><span class="open-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8 8"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></span>
         </a></li>
       </ul>
     </section>
@@ -168,4 +265,3 @@
   </main>
 </body>
 </html>
-
