@@ -727,6 +727,34 @@
     .access-badge.whatsapp-gate { color: #c9f8dc; background: rgba(37,211,102,.09); border: 1px solid rgba(37,211,102,.22); }
     .access-badge svg { width: 13px; height: 13px; }
 
+    /* IELTS Worldly Collection — full-width library card */
+    .library-card.worldly-card {
+      grid-column: 1 / -1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+      border-color: var(--border);
+    }
+    .worldly-card .library-icon { color: var(--orange); border-color: rgba(255,159,28,.26); background: rgba(255,159,28,.10); }
+    .worldly-card h3 { margin: 0 0 6px; }
+    .worldly-card p { margin: 0; }
+    .worldly-card .card-link {
+      margin: 0;
+      padding: 11px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+    .worldly-card .card-link:hover { background: var(--surface2); }
+    .worldly-card .card-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+    @media (max-width: 650px) {
+      .library-card.worldly-card { grid-template-columns: auto minmax(0,1fr); gap: 14px; }
+      .worldly-card .card-link { grid-column: 1 / -1; justify-content: center; white-space: normal; }
+    }
+
     .community-panel { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: center; padding: clamp(27px,5vw,50px); border: 1px solid var(--border); border-radius: var(--radius-xl); background: radial-gradient(circle at 100% 0, rgba(255,159,28,.17), transparent 34%), radial-gradient(circle at 0 100%, rgba(54,199,255,.13), transparent 35%), linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.04)); box-shadow: var(--shadow); }
     .community-panel h2 { margin: 0; font-size: clamp(2rem,4vw,3.1rem); line-height: 1.09; letter-spacing: -.045em; }
     .community-panel p { max-width: 58ch; margin: 14px 0 0; color: var(--muted); }
@@ -1187,6 +1215,16 @@
               <p>Cue cards, sample answers, vocabulary sheets, and speaking strategies.</p>
               <span class="access-badge free"><i data-lucide="unlock"></i> Free Access</span>
               <a class="card-link" href="pdfs/speaking-index.html">Open Speaking PDFs <i data-lucide="arrow-right"></i></a>
+            </article>
+            
+            <!-- IELTS Worldly Collection -->
+            <article class="library-card worldly-card">
+              <span class="library-icon"><i data-lucide="library-big"></i></span>
+              <div>
+                <h3>IELTS Worldly Collection</h3>
+                <p>13 PDF resources for advanced grammar, vocabulary, academic writing, and IELTS preparation.</p>
+              </div>
+              <a class="card-link" href="pdfs/ielts_worldly_collection/index.html">Explore 13 PDFs <i data-lucide="arrow-right"></i></a>
             </article>
           </div>
         </div>
