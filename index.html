@@ -36,13 +36,15 @@
   <!-- Apply the saved colour theme before the page renders -->
   <script>
     (() => {
-      const allowedThemes = ["midnight", "light", "royal"];
+      const allowedThemes = ["midnight", "light"];
       let savedTheme = "midnight";
       try {
         const storedTheme = localStorage.getItem("ielts_tahmid_theme");
         if (allowedThemes.includes(storedTheme)) savedTheme = storedTheme;
+        else if (storedTheme) localStorage.setItem("ielts_tahmid_theme", savedTheme);
       } catch (error) {}
       document.documentElement.dataset.theme = savedTheme;
+      if (savedTheme === "light") document.querySelector('meta[name="theme-color"]').content = "#f5f7fb";
     })();
   </script>
     <meta
@@ -103,7 +105,7 @@
       --max: 1180px;
     }
 
-    /* ===== Theme system: Midnight / Light / Royal ===== */
+    /* ===== Theme system: Midnight / Light ===== */
     html[data-theme="midnight"] { color-scheme: dark; }
 
     html[data-theme="light"] {
@@ -114,7 +116,7 @@
       --surface2: rgba(255,255,255,.98);
       --border: rgba(20,48,75,.14);
       --text: #14283b;
-      --muted: #64758a;
+      --muted: #475d71;
       --orange: #d97706;
       --orange2: #f4a63a;
       --cyan: #0b84b3;
@@ -122,48 +124,14 @@
       --purple: #7552c8;
       --pink: #c6487f;
       --green: #168b67;
-      --shadow: 0 24px 60px rgba(28,52,76,.12);
-    }
-
-    html[data-theme="royal"] {
-      color-scheme: dark;
-      --bg: #0d0719;
-      --bg2: #180d2d;
-      --surface: rgba(255,255,255,.065);
-      --surface2: rgba(255,255,255,.10);
-      --border: rgba(230,215,255,.14);
-      --text: #fbf8ff;
-      --muted: #b8adc8;
-      --orange: #f5b942;
-      --orange2: #ffd77b;
-      --cyan: #7dd3fc;
-      --blue: #7d9cff;
-      --purple: #b084ff;
-      --pink: #ff79b7;
-      --green: #5ee0b7;
-      --shadow: 0 24px 72px rgba(0,0,0,.42);
+      --shadow: 0 12px 36px rgba(28,52,76,.08);
     }
 
     html[data-theme="light"] body {
-      background:
-        linear-gradient(rgba(20,48,75,.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(20,48,75,.035) 1px, transparent 1px),
-        radial-gradient(circle at 8% 8%, rgba(11,132,179,.10), transparent 28%),
-        radial-gradient(circle at 92% 4%, rgba(217,119,6,.11), transparent 25%),
-        linear-gradient(180deg, var(--bg), var(--bg2) 50%, var(--bg));
+      background: radial-gradient(ellipse at top left, #eaf4fb, transparent 48rem),
+                  linear-gradient(180deg, #f5f7fb, #f1f5f9 50%, #f7f9fc);
     }
-
-    html[data-theme="royal"] body {
-      background:
-        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
-        radial-gradient(circle at 8% 8%, rgba(176,132,255,.18), transparent 28%),
-        radial-gradient(circle at 92% 4%, rgba(245,185,66,.14), transparent 25%),
-        linear-gradient(180deg, var(--bg), var(--bg2) 50%, var(--bg));
-    }
-
     html[data-theme="light"] .topbar { background: rgba(248,250,253,.90); border-bottom-color: rgba(20,48,75,.10); }
-    html[data-theme="royal"] .topbar { background: rgba(13,7,25,.84); border-bottom-color: rgba(230,215,255,.08); }
 
     html[data-theme="light"] .nav-links a:hover,
     html[data-theme="light"] .nav-links a.active { background: rgba(20,48,75,.06); }
@@ -229,35 +197,6 @@
     html[data-theme="light"] .orb.one { background: radial-gradient(circle, rgba(11,132,179,.18), transparent 68%); }
     html[data-theme="light"] .orb.two { background: radial-gradient(circle, rgba(217,119,6,.16), transparent 68%); }
 
-    html[data-theme="royal"] .hero-copy,
-    html[data-theme="royal"] .hero-dashboard,
-    html[data-theme="royal"] .learning-card,
-    html[data-theme="royal"] .featured-card,
-    html[data-theme="royal"] .library-shell,
-    html[data-theme="royal"] .community-panel {
-      border-color: var(--border);
-      background:
-        radial-gradient(circle at 100% 0%, rgba(176,132,255,.08), transparent 34%),
-        linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.035));
-    }
-
-    html[data-theme="royal"] .hero-dashboard {
-      background:
-        radial-gradient(circle at 90% 0%, rgba(176,132,255,.22), transparent 34%),
-        linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.035));
-    }
-
-    html[data-theme="royal"] .journey-shell,
-    html[data-theme="royal"] .community-panel {
-      background:
-        radial-gradient(circle at 0 0, rgba(176,132,255,.15), transparent 32%),
-        linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
-    }
-
-    html[data-theme="royal"] .trainer-strip {
-      background: linear-gradient(135deg, rgba(176,132,255,.11), rgba(245,185,66,.08));
-    }
-
     .theme-picker { position: relative; flex: 0 0 auto; }
     .theme-toggle {
       min-height: 42px;
@@ -300,7 +239,6 @@
       transition: opacity .18s ease, visibility .18s ease, transform .18s ease;
     }
     html[data-theme="light"] .theme-menu { background: rgba(255,255,255,.98); box-shadow: 0 22px 55px rgba(30,52,72,.16); }
-    html[data-theme="royal"] .theme-menu { background: rgba(20,11,38,.98); }
     .theme-picker.open .theme-menu { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
 
     .theme-option {
@@ -333,7 +271,6 @@
     }
     .theme-swatch.midnight { color: #69d6ff; background: linear-gradient(135deg, #06101d, #173957); }
     .theme-swatch.light { color: #d97706; background: linear-gradient(135deg, #ffffff, #e8eef5); }
-    .theme-swatch.royal { color: #ffd77b; background: linear-gradient(135deg, #160b2b, #5d3493); }
     .theme-swatch svg { width: 15px; height: 15px; }
 
     .theme-option-copy strong { display: block; font-size: .78rem; }
@@ -865,7 +802,6 @@
       .menu-button { display: grid; }
       .nav-links.mobile-open { position: fixed; left: 16px; right: 16px; top: 88px; display: grid; gap: 6px; padding: 12px; border: 1px solid var(--border); border-radius: 18px; background: rgba(7,17,31,.96); box-shadow: var(--shadow); }
       html[data-theme="light"] .nav-links.mobile-open { background: rgba(255,255,255,.98); }
-      html[data-theme="royal"] .nav-links.mobile-open { background: rgba(20,11,38,.98); }
       .nav-links.mobile-open a { padding: 13px 14px; }
       .journey-line { display: none; }
       .journey-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -911,6 +847,56 @@
       *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
       .reveal, .stagger > * { opacity: 1; transform: none; }
     }
+    /* Light theme: readable labels and quieter surfaces */
+    html[data-theme="light"] {
+      --cyan: #066a91;
+      --blue: #255bad;
+      --green: #08714f;
+      --purple: #6745b4;
+      --pink: #a42c61;
+    }
+    html[data-theme="light"] :is(.orb, #mouseGlow) { display: none; }
+    html[data-theme="light"] .hero-copy::after { opacity: .26; }
+    html[data-theme="light"] .hero-dashboard { background: linear-gradient(145deg,#fff,#f6f9fd); }
+    html[data-theme="light"] :is(.hero-badge,.status-pill,.featured-label,.access-badge.telegram-gate) {
+      color: #075779; background: #e5f5ff; border-color: #b6deef;
+    }
+    html[data-theme="light"] :is(.live-pill,.access-badge.free,.access-badge.whatsapp-gate) {
+      color: #075f45; background: #e1f7ee; border-color: #afe4cf;
+    }
+    html[data-theme="light"] .gradient-text {
+      color: #155694; background: none;
+      padding-bottom: .09em; margin-bottom: -.09em;
+    }
+    @supports ((background-clip:text) or (-webkit-background-clip:text)) {
+      html[data-theme="light"] .gradient-text {
+        background: linear-gradient(105deg,#006883,#214e9b 53%,#994308);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+    }
+    html[data-theme="light"] :is(.trainer-avatar,.band-pill,.writing .skill-icon,.writing .card-icon,.worldly-card .library-icon,.theme-swatch.light) {
+      color: #8c4405; background: #fff2d9; border-color: #efcf94;
+    }
+    html[data-theme="light"] .trainer-avatar { flex-shrink: 0; }
+    html[data-theme="light"] .trainer-strip { background: #f3f7fb; }
+    html[data-theme="light"] .eyebrow { color: #075779; }
+    html[data-theme="light"] .search-box input::placeholder { color: #53677b; opacity: 1; }
+    html[data-theme="light"] .empty-state { background: white; border-color: var(--border); }
+    html[data-theme="light"] .telegram-link .link-icon { color: #075779; }
+    html[data-theme="light"] .whatsapp-link .link-icon { color: #075f45; }
+    html[data-theme="light"] .email-link .link-icon { color: #962b38; }
+    html[data-theme="light"] .floating-telegram { background: linear-gradient(135deg,#066991,#145598); box-shadow: 0 8px 20px #14559826; }
+    html[data-theme="light"] .journey-line { background: #d3dfeb; }
+    html[data-theme="light"] .journey-step .step-number { background: #dceefd; }
+    html[data-theme="light"] .journey-step:nth-child(2) .step-number { background: #eae5ff; }
+    html[data-theme="light"] .journey-step:nth-child(3) .step-number { background: #ffedcc; }
+    html[data-theme="light"] .journey-step:nth-child(4) .step-number { background: #d7f5e9; }
+    html[data-theme="light"] .learning-card { box-shadow: 0 6px 20px rgba(30,57,80,.07); }
+    html[data-theme="light"] :is(.button-primary,.nav-cta) { background: linear-gradient(120deg,#f39820,#ffb951); box-shadow: 0 6px 16px #b45e001a; }
+    html[data-theme="light"] :focus-visible { outline: 3px solid #14618a; outline-offset: 3px; }
+    @media (forced-colors: active) {
+      html[data-theme="light"] .gradient-text { background: none; color: CanvasText; }
+    }
   </style>
 </head>
 <body>
@@ -953,11 +939,6 @@
           <button class="theme-option" type="button" data-theme-value="light" role="menuitem">
             <span class="theme-swatch light"><i data-lucide="sun"></i></span>
             <span class="theme-option-copy"><strong>Light</strong><span>Bright study mode</span></span>
-            <i class="theme-check" data-lucide="check"></i>
-          </button>
-          <button class="theme-option" type="button" data-theme-value="royal" role="menuitem">
-            <span class="theme-swatch royal"><i data-lucide="crown"></i></span>
-            <span class="theme-option-copy"><strong>Royal</strong><span>Purple premium mode</span></span>
             <i class="theme-check" data-lucide="check"></i>
           </button>
         </div>
@@ -1306,11 +1287,10 @@
       const themeMenu = document.getElementById("themeMenu");
       const themeOptions = [...document.querySelectorAll(".theme-option")];
       const themeMeta = document.querySelector('meta[name="theme-color"]');
-      const allowedThemes = ["midnight", "light", "royal"];
+      const allowedThemes = ["midnight", "light"];
       const themeMetaColours = {
         midnight: "#06101d",
-        light: "#f5f7fb",
-        royal: "#0d0719"
+        light: "#f5f7fb"
       };
 
       function getCurrentTheme() {
